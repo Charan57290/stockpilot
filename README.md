@@ -378,6 +378,30 @@ frontend test commands and build commands. The database initialization and
 live transaction scripts are separate checks and their results should only
 be reported after running them.
 
+### Code0 Development Evidence
+
+The following screenshots show Code0 usage in the StockPilot project:
+
+1. **Code0 Usage Screenshot 1**
+
+   ![Code0 Usage Screenshot 1](docs/screenshots/code0/Screenshot%202026-12-29%20184825.png)
+
+2. **Code0 Usage Screenshot 2**
+
+   ![Code0 Usage Screenshot 2](docs/screenshots/code0/Screenshot%202026-12-29%20185901.png)
+
+3. **Code0 Usage Screenshot 3**
+
+   ![Code0 Usage Screenshot 3](docs/screenshots/code0/Screenshot%202026-12-30%20142648.png)
+
+4. **Code0 Usage Screenshot 4**
+
+   ![Code0 Usage Screenshot 4](docs/screenshots/code0/Screenshot%202026-12-30%20154638.png)
+
+5. **Code0 Usage Screenshot 5**
+
+   ![Code0 Usage Screenshot 5](docs/screenshots/code0/Screenshot%202026-12-30%20154912.png)
+
 ## 18. Future Improvements
 
 - Add a safe first-admin bootstrap or seed workflow.
