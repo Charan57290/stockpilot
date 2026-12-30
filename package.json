@@ -1,0 +1,33 @@
+{
+  "name": "stockpilot",
+  "version": "1.0.0",
+  "description": "",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "test": "node --test backend",
+    "build": "node --check backend/server.js",
+    "db:check": "node backend/scripts/checkDatabase.js",
+    "db:test:transactions": "node backend/scripts/testInventoryTransactions.js --confirm-test-records"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Charan57290/stockpilot.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Charan57290/stockpilot/issues"
+  },
+  "homepage": "https://github.com/Charan57290/stockpilot#readme",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.7"
+  }
+}
