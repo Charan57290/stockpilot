@@ -45,6 +45,12 @@ deployment configuration serves the frontend and exposes the API through a
 serverless function. There is no seeded administrator account in the current
 implementation.
 
+### Live Deployment
+
+- **Frontend (Production):** https://stockpilot-frontend-ten.vercel.app
+- **Frontend (Deployment Link):** https://stockpilot-frontend-6ilfqebkt-charan57290s-projects.vercel.app/
+- **Backend API:** https://stockpilot-backend-umber.vercel.app
+
 ## 3. Key Features
 
 - **Authentication and roles:** JWT login with `admin` and `staff` roles.
