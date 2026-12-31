@@ -13,6 +13,11 @@ const { transactionRoutes } = require('./routes/transactionRoutes');
 
 const app = express();
 
+app.set('etag', false);
+app.use((_req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store');
+  next();
+});
 app.use(createCorsMiddleware(getCorsOrigins()));
 app.use(express.json());
 
