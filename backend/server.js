@@ -1,6 +1,7 @@
 const express = require('express');
-const { loadConfig } = require('./config/env');
+const { getCorsOrigins, loadConfig } = require('./config/env');
 const { connectDatabase } = require('./config/database');
+const { createCorsMiddleware } = require('./middleware/cors');
 const { errorHandler, notFoundHandler } = require('./middleware/errorHandler');
 const { authRoutes } = require('./routes/authRoutes');
 const { categoryRoutes } = require('./routes/categoryRoutes');
@@ -12,6 +13,7 @@ const { transactionRoutes } = require('./routes/transactionRoutes');
 
 const app = express();
 
+app.use(createCorsMiddleware(getCorsOrigins()));
 app.use(express.json());
 
 app.get('/api/health', (_req, res) => {

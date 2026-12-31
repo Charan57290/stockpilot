@@ -4,6 +4,30 @@ require('dotenv').config({
   path: path.resolve(__dirname, '../../.env'),
 });
 
+function getCorsOrigins(env = process.env) {
+  const configuredOrigins = env.CORS_ORIGIN
+    ?.split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean) ?? [];
+  return configuredOrigins.map((origin) => {
+    let parsedOrigin;
+    try {
+      parsedOrigin = new URL(origin);
+    } catch {
+      throw new Error('CORS_ORIGIN must contain valid HTTP or HTTPS origins');
+    }
+
+    if (
+      !['http:', 'https:'].includes(parsedOrigin.protocol)
+      || parsedOrigin.origin !== origin
+    ) {
+      throw new Error('CORS_ORIGIN must contain valid HTTP or HTTPS origins');
+    }
+
+    return parsedOrigin.origin;
+  });
+}
+
 function getJwtSecret(env = process.env) {
   const jwtSecret = env.JWT_SECRET?.trim();
   if (!jwtSecret || jwtSecret.length < 32) {
@@ -38,8 +62,14 @@ function loadConfig(env = process.env) {
     mongoUri,
     jwtSecret: getJwtSecret(env),
     port,
+    corsOrigins: getCorsOrigins(env),
     lowStockThreshold: getDefaultLowStockThreshold(env),
   };
 }
 
-module.exports = { getDefaultLowStockThreshold, getJwtSecret, loadConfig };
+module.exports = {
+  getCorsOrigins,
+  getDefaultLowStockThreshold,
+  getJwtSecret,
+  loadConfig,
+};

@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const { loadConfig } = require('./env');
+const { getCorsOrigins, loadConfig } = require('./env');
 
 test('loadConfig validates required settings and parses configured values', () => {
   const config = loadConfig({
@@ -14,8 +14,27 @@ test('loadConfig validates required settings and parses configured values', () =
     mongoUri: 'mongodb://localhost:27017/stockpilot',
     jwtSecret: 'a'.repeat(32),
     port: 8080,
+    corsOrigins: [],
     lowStockThreshold: 5,
   });
+});
+
+test('loadConfig parses a comma-separated CORS origin allowlist', () => {
+  assert.deepEqual(
+    getCorsOrigins({ CORS_ORIGIN: 'https://stockpilot.example, http://localhost:5173' }),
+    ['https://stockpilot.example', 'http://localhost:5173'],
+  );
+});
+
+test('loadConfig rejects malformed CORS origins', () => {
+  assert.throws(
+    () => getCorsOrigins({ CORS_ORIGIN: 'https://stockpilot.example/path' }),
+    /CORS_ORIGIN must contain valid HTTP or HTTPS origins/,
+  );
+  assert.throws(
+    () => getCorsOrigins({ CORS_ORIGIN: '*' }),
+    /CORS_ORIGIN must contain valid HTTP or HTTPS origins/,
+  );
 });
 
 test('loadConfig rejects a missing MongoDB URI', () => {

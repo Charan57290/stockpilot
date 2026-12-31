@@ -40,8 +40,9 @@ quantities are changed through the inventory service, which commits the
 quantity update and transaction-history record in one MongoDB transaction.
 The frontend consumes those endpoints through a centralized API client.
 
-The repository has separate root/backend and frontend npm projects. There is
-no deployment configuration or seeded administrator account in the current
+The repository has separate root/backend and frontend npm projects. A Vercel
+deployment configuration serves the frontend and exposes the API through a
+serverless function. There is no seeded administrator account in the current
 implementation.
 
 ## 3. Key Features
@@ -100,6 +101,8 @@ authorization on protected routes.
 
 ```text
 .
+├── api/
+│   └── [...path].js    # Vercel API function and MongoDB connection reuse
 ├── backend/
 │   ├── config/          # Environment loading and MongoDB connection
 │   ├── constants/       # Inventory quantity limits
@@ -128,6 +131,7 @@ authorization on protected routes.
 │   └── tasks/           # Code0 plan/task evidence
 ├── .env.example
 ├── package.json         # Backend and database scripts
+├── vercel.json          # Vercel build, output, install, and SPA routing
 └── README.md
 ```
 
@@ -207,6 +211,7 @@ optional frontend API base URL.
 | `LOW_STOCK_THRESHOLD` | No | Default threshold for new products; defaults to `10` |
 | `NODE_ENV` | No | Set to `production` to hide internal 5xx error details |
 | `JWT_EXPIRES_IN` | No | Present in the example file, but not currently consumed; token expiry is fixed at one hour |
+| `CORS_ORIGIN` | No | Comma-separated allowlist of frontend origins; omit for same-origin use only |
 | `VITE_API_BASE_URL` | No | Frontend API base URL; defaults to `/api` |
 
 The `VITE_API_BASE_URL` setting belongs in `frontend/.env` when overriding the
@@ -254,6 +259,36 @@ npm run dev
 During development, Vite proxies `/api` requests to `http://localhost:5000`.
 Set `VITE_API_BASE_URL` in `frontend/.env` only when using a different API
 base URL.
+
+## Deploying to Vercel
+
+The repository is configured for a single Vercel project: the Vite build is
+published from `frontend/dist`, and requests under `/api/*` are handled by
+the Express app through a Vercel Node.js Function. The remaining paths rewrite
+to the SPA entry point so React Router pages can load directly. The frontend
+uses the same-origin `/api` path by default.
+
+To deploy:
+
+1. Import the GitHub repository into Vercel and keep the project root
+   directory set to the repository root.
+2. Use the checked-in install, build, output-directory, and rewrite settings
+   from `vercel.json`; do not set the project root to `frontend/`.
+3. Add `MONGODB_URI` and `JWT_SECRET` as server-side Vercel environment
+   variables for the environments you intend to deploy. Add
+   `LOW_STOCK_THRESHOLD` only if you want a non-default threshold. If serving
+   the frontend from a separate origin, set `CORS_ORIGIN` to its exact origin
+   (scheme and host, no path). Never set backend secrets as `VITE_*` variables.
+4. Ensure the configured MongoDB deployment supports transactions and permits
+   network access from the Vercel deployment.
+5. Deploy and verify `GET /api/health`, login, and authenticated inventory
+   requests on the Vercel deployment URL.
+
+The API function connects to MongoDB on demand and reuses an established
+connection while the function instance remains warm. Database connection
+failures return a generic `503` response; connection details are not written
+to logs. Actual deployment and production behavior must be verified in the
+Vercel project after its environment variables are configured.
 
 ## 13. API Documentation
 
